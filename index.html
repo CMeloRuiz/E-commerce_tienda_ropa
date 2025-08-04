@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>E-Commerce</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#products">Productos</a></li>
+                <li><a href="#about">Nosotros</a></li>
+                <li><a href="#contact">Contacto</a></li>
+                <li class="cart-icon">
+                    <i class="fas fa-shopping-cart" id="cart-btn"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Moda Circular y Sostenible</h1>
+            <p>Descubre nuestra colección de ropa única y responsable con el medio ambiente</p>
+            <button class="cta-btn" onclick="scrollToSection('products')">Ver Productos</button>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=600&h=400&fit=crop" alt="Moda Sostenible">
+        </div>
+    </section>
+
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2>Nuestros Productos</h2>
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-category="all">Todos</button>
+                <button class="filter-btn" data-category="camisas">Camisas</button>
+                <button class="filter-btn" data-category="pantalones">Pantalones</button>
+                <button class="filter-btn" data-category="vestidos">Vestidos</button>
+                <button class="filter-btn" data-category="accesorios">Accesorios</button>
+            </div>
+            <div class="products-grid" id="products-grid">
+            </div>
+            <div class="loading" id="loading">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Cargando productos...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Sobre Nosotros</h2>
+                    <p>En E-Commerce creemos en la moda circular y sostenible. Cada prenda cuenta una historia única y contribuye a un futuro más responsable.</p>
+                    <p>Nuestra misión es ofrecer ropa de calidad que respete el medio ambiente y promueva un consumo consciente.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-leaf"></i>
+                            <h3>Sostenible</h3>
+                            <p>Materiales eco-friendly</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-recycle"></i>
+                            <h3>Circular</h3>
+                            <p>Economía circular</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-heart"></i>
+                            <h3>Único</h3>
+                            <p>Diseños exclusivos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500&h=400&fit=crop" alt="Sobre Nosotros">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Contáctanos</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Dirección</h3>
+                            <p>Santiago de Chile, Chile</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Teléfono</h3>
+                            <p>+561 2345 6789</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@e-commerce.com</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Nombre" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea placeholder="Mensaje" rows="5" required></textarea>
+                    <button type="submit">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Carrito de Compras</h3>
+            <button class="close-cart" id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items">
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total: $<span id="cart-total">0</span></strong>
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Proceder al Pago</button>
+        </div>
+    </div>
+
+    <div class="product-modal" id="product-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modal-product-image" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-product-name"></h2>
+                    <p class="modal-price">$<span id="modal-product-price"></span></p>
+                    <p class="modal-description" id="modal-product-description"></p>
+                    <div class="modal-options">
+                        <div class="size-selector">
+                            <label>Talla:</label>
+                            <select id="modal-size">
+                                <option value="XS">XS</option>
+                                <option value="S">S</option>
+                                <option value="M" selected>M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                            </select>
+                        </div>
+                        <div class="quantity-selector">
+                            <label>Cantidad:</label>
+                            <div class="quantity-controls">
+                                <button id="decrease-qty">-</button>
+                                <span id="modal-quantity">1</span>
+                                <button id="increase-qty">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="add-to-cart-btn" id="modal-add-to-cart">Agregar al Carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="checkout-modal" id="checkout-modal">
+        <div class="modal-content">
+            <span class="close-checkout" id="close-checkout">&times;</span>
+            <div class="checkout-content">
+                <h2>Finalizar Compra</h2>
+                <form class="checkout-form" id="checkout-form">
+                    <div class="form-section">
+                        <h3>Información Personal</h3>
+                        <input type="text" placeholder="Nombre completo" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="tel" placeholder="Teléfono" required>
+                    </div>
+                    <div class="form-section">
+                        <h3>Dirección de Envío</h3>
+                        <input type="text" placeholder="Dirección" required>
+                        <input type="text" placeholder="Ciudad" required>
+                        <input type="text" placeholder="Código Postal" required>
+                    </div>
+                    <div class="form-section">
+                        <h3>Método de Pago</h3>
+                        <select required>
+                            <option value="">Seleccionar método</option>
+                            <option value="card">Tarjeta de Crédito/Débito</option>
+                            <option value="pse">PSE</option>
+                            <option value="nequi">Nequi</option>
+                        </select>
+                    </div>
+                    <div class="checkout-summary">
+                        <h3>Resumen del Pedido</h3>
+                        <div class="summary-items" id="checkout-items"></div>
+                        <div class="summary-total">
+                            <strong>Total: $<span id="checkout-total">0</span></strong>
+                        </div>
+                    </div>
+                    <button type="submit" class="place-order-btn">Realizar Pedido</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>E-Commerce</h3>
+                    <p>Moda circular y sostenible para un futuro mejor.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces</h4>
+                    <ul>
+                        <li><a href="#home">Inicio</a></li>
+                        <li><a href="#products">Productos</a></li>
+                        <li><a href="#about">Nosotros</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Información</h4>
+                    <ul>
+                        <li><a href="#">Términos y Condiciones</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Envíos y Devoluciones</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 E-Commerce. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
